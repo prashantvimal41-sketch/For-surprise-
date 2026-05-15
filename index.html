@@ -634,7 +634,6 @@ body {
   </div>
 
 </div><!-- /page -->
-
 <script>
 /* ── PARTICLES ── */
 const pEl = document.getElementById('particles');
@@ -663,9 +662,9 @@ const cv = document.getElementById('confetti');
 const cx = cv.getContext('2d');
 let pts = [];
 
-function resizeCv() { cv.width = innerWidth; cv.height = innerHeight; }
+function resizeCv() { cv.width = window.innerWidth; cv.height = window.innerHeight; }
 resizeCv();
-addEventListener('resize', resizeCv);
+window.addEventListener('resize', resizeCv);
 
 function burst() {
   const colors = ['#ff6b9d','#c9184a','#ff87b2','#ffd6e7','#ff3d7f','#ffb3ce'];
@@ -693,7 +692,6 @@ function rafConfetti() {
     cx.restore();
   });
   if(pts.length) requestAnimationFrame(rafConfetti);
-  else cx.clearRect(0,0,cv.width,cv.height);
 }
 
 /* ── SPARKS ── */
@@ -701,7 +699,7 @@ function sparks(x, y) {
   const cols = ['#ff6b9d','#c9184a','#ffd6e7','#ff3d7f','#ffb3ce'];
   for (let i = 0; i < 18; i++) {
     const d = document.createElement('div');
-    d.style.cssText = `position:fixed;width:7px;height:7px;border-radius:50%;pointer-events:none;z-index:9998;left:${x}px;top:${y}px;background:${cols[~~(Math.random()*cols.length)]};animation:none;transition:transform 0.9s ease,opacity 0.9s ease;opacity:1`;
+    d.style.cssText = `position:fixed;width:7px;height:7px;border-radius:50%;pointer-events:none;z-index:9998;left:${x}px;top:${y}px;background:${cols[~~(Math.random()*cols.length)]};transition:transform 0.9s ease,opacity 0.9s ease;opacity:1`;
     document.body.appendChild(d);
     const angle = (i/18)*Math.PI*2;
     const dist = 60+Math.random()*80;
@@ -726,6 +724,11 @@ function openCard(n) {
   card.style.cursor = 'default';
 
   const r = card.getBoundingClientRect();
-  const cx2 = r.left + r.width/2, cy2 = r.top + r.height/2;
+  const cx2 = r.left + r.width/2;
+  const cy2 = r.top + r.height/2;
+  
   sparks(cx2, cy2);
-  s
+  burst(); 
+}
+  </script>
+      
